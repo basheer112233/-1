@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياحة ساحلية - وجهات عالمية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>سياحة ساحلية</h1>
+        <p>اكتشف أجمل الوجهات الساحلية حول العالم واحجز رحلتك الآن.</p>
+    </header>
+
+    <main id="destinations-container">
+        <!-- سيتم ملء هذا القسم بالوجهات من خلال PHP -->
+        <h2>وجهاتنا المميزة</h2>
+        <div class="destination-card">
+            <img src="jumeirah.jpg" alt="شاطئ الجميرا، دبي">
+            <h3>شاطئ الجميرا، دبي</h3>
+            <p>شاطئ رملي أبيض جميل مع إطلالة على برج العرب.</p>
+            <p class="price">السعر: 500.00 دولار</p>
+            <button onclick="showBookingForm(1, 'شاطئ الجميرا، دبي')">احجز الآن</button>
+        </div>
+        <div class="destination-card">
+            <img src="amalfi.jpg" alt="ساحل أمالفي، إيطاليا">
+            <h3>ساحل أمالفي، إيطاليا</h3>
+            <p>مناظر خلابة للبحر الأبيض المتوسط والقرى الملونة.</p>
+            <p class="price">السعر: 1200.00 دولار</p>
+            <button onclick="showBookingForm(2, 'ساحل أمالفي، إيطاليا')">احجز الآن</button>
+        </div>
+        <div class="destination-card">
+            <img src="maldives.jpg" alt="جزر المالديف">
+            <h3>جزر المالديف</h3>
+            <p>منتجعات فاخرة وأكواخ فوق الماء ومياه فيروزية صافية.</p>
+            <p class="price">السعر: 2500.00 دولار</p>
+            <button onclick="showBookingForm(3, 'جزر المالديف')">احجز الآن</button>
+        </div>
+    </main>
+
+    <section id="booking-section" class="hidden">
+        <h2>نموذج الحجز</h2>
+        <form id="booking-form" action="book.php" method="POST"> <!--action الملف الذي سيتم ارسال البيانات  اليه عند الحجز -->
+              <!--post يحدد طريقةارشال البيانات الى الخادم -->
+            <input type="hidden" id="destination-id" name="destination_id">
+            <p>الوجهة المختارة: <span id="selected-destination"></span></p>
+            
+            <label for="user-name">الاسم الكامل:</label>
+            <input type="text" id="user-name" name="user_name" required>
+
+            <label for="user-email">البريد الإلكتروني:</label>
+            <input type="email" id="user-email" name="user_email" required>
+
+            <label for="booking-date">تاريخ الحجز:</label>
+            <input type="date" id="booking-date" name="booking_date" required>
+
+            <button type="submit">تأكيد الحجز</button>
+            <button type="button" onclick="hideBookingForm()">إلغاء</button>
+        </form>
+    </section>
+
+    <footer>
+        <p> سياحة ساحلية</p>
+    </footer>
+
+    <script>
+        function showBookingForm(id, name) {
+            document.getElementById('destination-id').value = id;
+            document.getElementById('selected-destination').textContent = name;
+            document.getElementById('booking-section').classList.remove('hidden');
+            document.getElementById('destinations-container').classList.add('hidden');
+        }
+
+        function hideBookingForm() {
+            document.getElementById('booking-section').classList.add('hidden');
+            document.getElementById('destinations-container').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
